@@ -1,0 +1,42 @@
+@echo off
+title Eye Controlled Mouse - Launcher
+color 0B
+echo ====================================================
+echo     Launching Eye Controlled Mouse
+echo ====================================================
+echo.
+
+REM ---- Activate virtual environment ----
+if not exist venv (
+    echo ❌ Virtual environment not found.
+    echo Please run setup_eye_mouse.bat first!
+    pause
+    exit /b
+)
+call venv\Scripts\activate
+
+REM ---- Voice feedback before starting ----
+echo 🗣️  Starting voice assistant...
+python - <<END
+import pyttsx3
+engine = pyttsx3.init()
+engine.say("Starting eye controlled mouse system. Please look at the screen for calibration.")
+engine.runAndWait()
+END
+
+REM ---- Run main program ----
+echo 👁️  Running eye_controlled_mouse.py...
+python eye_controlled_mouse.py
+
+REM ---- End voice confirmation ----
+python - <<END
+import pyttsx3
+engine = pyttsx3.init()
+engine.say("Eye controlled mouse session ended. Goodbye.")
+engine.runAndWait()
+END
+
+echo ====================================================
+echo ✅ Program closed successfully.
+echo ====================================================
+pause
